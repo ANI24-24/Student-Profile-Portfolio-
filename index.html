@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Personal Portfolio</title>
+
+    <style>
+
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Basic styling */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+            color: #333;
+        }
+
+        /* Header */
+        header {
+            background-color: #222;
+            color: white;
+            text-align: center;
+            padding: 35px;
+        }
+
+        header h1 {
+            font-size: 36px;
+        }
+
+        header p {
+            margin-top: 10px;
+            font-size: 18px;
+        }
+
+        /* Navigation Bar */
+        nav {
+            background-color: #444;
+            text-align: center;
+            padding: 18px;
+            position: sticky;
+            top: 0;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            font-size: 17px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: yellow;
+        }
+
+        /* Common Section Styling */
+        section {
+            width: 85%;
+            margin: 30px auto;
+            padding: 30px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px gray;
+            scroll-margin-top: 80px;
+        }
+
+        section h2 {
+            color: #222;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #444;
+            padding-bottom: 10px;
+        }
+
+        /* About Section */
+        .about {
+            text-align: center;
+        }
+
+        .about img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 15px;
+        }
+
+        .about p {
+            line-height: 1.6;
+        }
+
+        /* Skills Section */
+        .skills ul {
+            list-style-type: square;
+            padding-left: 25px;
+        }
+
+        .skills li {
+            margin: 10px;
+            font-size: 17px;
+        }
+
+        /* Education Table */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            border: 1px solid black;
+            padding: 12px;
+            text-align: center;
+        }
+
+        th {
+            background-color: #444;
+            color: white;
+        }
+
+        tr:hover {
+            background-color: #f1f1f1;
+        }
+
+        /* Projects */
+        .project-container {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .project {
+            width: 30%;
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            background-color: #fafafa;
+            transition: 0.3s;
+        }
+
+        .project:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px gray;
+        }
+
+        .project h3 {
+            margin-bottom: 10px;
+            color: #222;
+        }
+
+        .project p {
+            line-height: 1.5;
+        }
+
+        /* Contact */
+        .contact p {
+            margin: 12px 0;
+        }
+
+        .contact a {
+            color: #0066cc;
+            text-decoration: none;
+        }
+
+        .contact a:hover {
+            text-decoration: underline;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #222;
+            color: white;
+            text-align: center;
+            padding: 25px;
+            margin-top: 30px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+
+            nav a {
+                display: inline-block;
+                margin: 8px;
+            }
+
+            section {
+                width: 92%;
+            }
+
+            .project-container {
+                flex-direction: column;
+            }
+
+            .project {
+                width: 100%;
+            }
+
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <h1>G. Anirudh</h1>
+        <p>Computer Science Student | Developer | Tech Enthusiast</p>
+    </header>
+
+
+    <!-- Navigation -->
+    <nav>
+
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#education">Education</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+
+    </nav>
+
+
+    <!-- About Section -->
+    <section id="about" class="about">
+
+        <h2>About Me</h2>
+
+        <img src="profile.jpg" alt="Profile Photo" style="width: 180px; height: 180px; border-radius: 50%; object-fit: cover;">
+
+        <p>
+            Hello! I am Anirudh, a Computer Science student interested
+            in web development, programming, artificial intelligence,
+            and software development.
+        </p>
+
+    </section>
+
+
+    <!-- Skills Section -->
+    <section id="skills" class="skills">
+
+        <h2>My Skills</h2>
+
+        <ul>
+            <li>HTML</li>
+            <li>CSS</li>
+            <li>Java</li>
+            <li>Python</li>
+            <li>MySQL</li>
+            <li>Machine Learning</li>
+        </ul>
+
+    </section>
+
+
+    <!-- Education Section -->
+    <section id="education">
+
+        <h2>Education</h2>
+
+        <table>
+
+            <tr>
+                <th>Course</th>
+                <th>Institution</th>
+                <th>Year</th>
+            </tr>
+
+            <tr>
+                <td>B.Tech Computer Science</td>
+                <td>SRM Institute of Science and Technology</td>
+                <td>2024 - 2028</td>
+            </tr>
+
+            <tr>
+                <td>Higher Secondary</td>
+                <td>School</td>
+                <td>2024</td>
+            </tr>
+
+        </table>
+
+    </section>
+
+
+    <!-- Projects Section -->
+    <section id="projects">
+
+        <h2>My Projects</h2>
+
+        <div class="project-container">
+
+            <div class="project">
+
+                <h3>AI Food Quality System</h3>
+
+                <p>
+                    An AI-based system for detecting food quality
+                    using image processing and machine learning.
+                </p>
+
+            </div>
+
+
+            <div class="project">
+
+                <h3>Credit Card Fraud Detection</h3>
+
+                <p>
+                    A system that uses machine learning techniques
+                    to identify potentially fraudulent transactions.
+                </p>
+
+            </div>
+
+
+            <div class="project">
+
+                <h3>Library Management System</h3>
+
+                <p>
+                    A software system for managing books,
+                    students, and library transactions.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+
+        <h2>Contact Me</h2>
+
+        <p>
+            Email:
+            <a href="mailto:ag6051@srmist.edu.in">
+                ag6051@srmist.edu.in
+            </a>
+        </p>
+
+        <p>
+            GitHub:
+            <a href="https://github.com/ANI24-24" target="_blank">
+                https://github.com/ANI24-24
+            </a>
+        </p>
+
+    </section>
+
+
+    <!-- Footer -->
+    <footer>
+
+        <p>&copy; 2026 G. Anirudh. All Rights Reserved.</p>
+
+    </footer>
+
+</body>
+
+</html>
