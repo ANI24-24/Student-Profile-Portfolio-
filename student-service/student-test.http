@@ -1,0 +1,28 @@
+### Student Service (port 8081). Open in IntelliJ and click the green arrow beside a request.
+@key = spp_web_8f3c91d2a7b64e05
+
+### No API key -> 401
+GET http://localhost:8081/api/students
+
+### All students
+GET http://localhost:8081/api/students
+X-API-KEY: {{key}}
+
+### Create a student
+POST http://localhost:8081/api/students
+X-API-KEY: {{key}}
+Content-Type: application/json
+
+{
+  "name": "Rahul Verma",
+  "email": "rahul@example.com",
+  "department": "Computer Science",
+  "yearOfStudy": 2,
+  "cgpa": 8.2,
+  "bio": "Second-year student who likes backend work.",
+  "skills": ["Java", "Spring Boot", "SQL"]
+}
+
+### Portfolio summary (8081 calls 8083)
+GET http://localhost:8081/api/students/1/portfolio
+X-API-KEY: {{key}}

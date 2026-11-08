@@ -1,0 +1,27 @@
+### User Service (port 8082)
+@key = spp_web_8f3c91d2a7b64e05
+
+### Register
+POST http://localhost:8082/api/users
+X-API-KEY: {{key}}
+Content-Type: application/json
+
+{ "name": "Priya Sharma", "email": "priya.s@example.com", "password": "DemoPass456" }
+
+### All users (no passwords in the answer)
+GET http://localhost:8082/api/users
+X-API-KEY: {{key}}
+
+### Login
+POST http://localhost:8082/api/users/login
+X-API-KEY: {{key}}
+Content-Type: application/json
+
+{ "email": "anirudh@example.com", "password": "Portfolio@2026" }
+
+### Wrong password -> 401
+POST http://localhost:8082/api/users/login
+X-API-KEY: {{key}}
+Content-Type: application/json
+
+{ "email": "anirudh@example.com", "password": "wrong" }

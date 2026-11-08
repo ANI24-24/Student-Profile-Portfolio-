@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Convenience aggregator: opening this file in IntelliJ imports the
+  microservices at once, and "mvn package" here builds all of them.
+  Each service is still its own Spring Boot application with its own pom.xml,
+  port and database - nothing is shared between them.
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.portfolio</groupId>
+    <artifactId>student-portfolio-microservices</artifactId>
+    <version>1.0.0</version>
+    <packaging>pom</packaging>
+    <name>Student Portfolio Microservices</name>
+
+    <modules>
+        <module>student-service</module>
+        <module>user-service</module>
+    </modules>
+</project>
