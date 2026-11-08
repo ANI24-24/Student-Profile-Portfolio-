@@ -1,0 +1,9 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="All microservices" type="CompoundRunConfigurationType">
+    <toRun name="student-service (8081)" type="Application" />
+    <toRun name="user-service (8082)" type="Application" />
+    <toRun name="project-service (8083)" type="Application" />
+    <toRun name="message-service (8084)" type="Application" />
+    <method v="2" />
+  </configuration>
+</component>

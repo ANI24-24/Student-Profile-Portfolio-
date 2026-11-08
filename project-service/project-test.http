@@ -1,0 +1,21 @@
+### Project Service (port 8083)
+@key = spp_web_8f3c91d2a7b64e05
+
+### Projects of student 1
+GET http://localhost:8083/api/projects?studentId=1
+X-API-KEY: {{key}}
+
+### Add a project
+POST http://localhost:8083/api/projects
+X-API-KEY: {{key}}
+Content-Type: application/json
+
+{ "studentId": 1, "title": "Campus Event Finder", "description": "Lists club events on campus.", "techStack": "React, Spring Boot", "status": "IN_PROGRESS" }
+
+### Feature a PLANNED project -> 400 (BR4)
+PUT http://localhost:8083/api/projects/4/feature
+X-API-KEY: {{key}}
+
+### Bulk delete with the web key -> 403 (internal key only)
+DELETE http://localhost:8083/api/projects?studentId=999
+X-API-KEY: {{key}}

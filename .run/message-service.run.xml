@@ -1,0 +1,10 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="message-service (8084)" type="Application" factoryName="Application">
+    <option name="MAIN_CLASS_NAME" value="com.portfolio.messageservice.MessageServiceApplication" />
+    <module name="message-service" />
+    <option name="VM_PARAMETERS" value="" />
+    <method v="2">
+      <option name="Make" enabled="true" />
+    </method>
+  </configuration>
+</component>

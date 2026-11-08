@@ -1,0 +1,13 @@
+### Message Service (port 8084)
+@key = spp_web_8f3c91d2a7b64e05
+
+### Send a message
+POST http://localhost:8084/api/messages
+X-API-KEY: {{key}}
+Content-Type: application/json
+
+{ "studentId": 1, "senderName": "Kavya", "senderEmail": "kavya@example.com", "subject": "Hi", "body": "Loved your portfolio." }
+
+### Inbox of student 1
+GET http://localhost:8084/api/messages?studentId=1
+X-API-KEY: {{key}}

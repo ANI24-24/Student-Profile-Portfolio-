@@ -1,0 +1,10 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="student-service (8081)" type="Application" factoryName="Application">
+    <option name="MAIN_CLASS_NAME" value="com.portfolio.studentservice.StudentServiceApplication" />
+    <module name="student-service" />
+    <option name="VM_PARAMETERS" value="" />
+    <method v="2">
+      <option name="Make" enabled="true" />
+    </method>
+  </configuration>
+</component>

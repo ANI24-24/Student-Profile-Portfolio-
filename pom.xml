@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
-  Convenience aggregator: opening this file in IntelliJ imports the
+  Convenience aggregator: opening this file in IntelliJ imports all four
   microservices at once, and "mvn package" here builds all of them.
   Each service is still its own Spring Boot application with its own pom.xml,
   port and database - nothing is shared between them.
@@ -19,5 +19,7 @@
     <modules>
         <module>student-service</module>
         <module>user-service</module>
+        <module>project-service</module>
+        <module>message-service</module>
     </modules>
 </project>

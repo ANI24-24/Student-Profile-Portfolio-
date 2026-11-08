@@ -1,0 +1,10 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="user-service (8082)" type="Application" factoryName="Application">
+    <option name="MAIN_CLASS_NAME" value="com.portfolio.userservice.UserServiceApplication" />
+    <module name="user-service" />
+    <option name="VM_PARAMETERS" value="" />
+    <method v="2">
+      <option name="Make" enabled="true" />
+    </method>
+  </configuration>
+</component>
