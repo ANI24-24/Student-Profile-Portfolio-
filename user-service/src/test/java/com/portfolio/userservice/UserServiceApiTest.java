@@ -37,6 +37,7 @@ class UserServiceApiTest {
                         .content("{\"name\":\"Nila\",\"email\":\"nila@example.com\",\"password\":\"Secret123\"}"))
                 .andExpect(status().isCreated())
                 .andExpect(jsonPath("$.email").value("nila@example.com"))
+                .andExpect(jsonPath("$.role").value("USER"))
                 .andExpect(jsonPath("$.password").doesNotExist());
     }
 
@@ -56,6 +57,15 @@ class UserServiceApiTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.name").value("Priya Sharma"))
                 .andExpect(jsonPath("$.password").doesNotExist());
+    }
+
+    @Test
+    void adminAccountLogsInWithAdminRole() throws Exception {
+        mockMvc.perform(post("/api/users/login").header("X-API-KEY", WEB_KEY)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"email\":\"admin@portline.dev\",\"password\":\"Admin@2026\"}"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.role").value("ADMIN"));
     }
 
     @Test

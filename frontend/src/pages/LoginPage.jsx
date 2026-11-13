@@ -5,7 +5,10 @@ import { useAuth } from "../auth/AuthContext";
 import LoginMap from "../components/LoginMap";
 import Logo from "../components/Logo";
 
-const DEMO = { email: "anirudh@example.com", password: "Portfolio@2026" };
+const DEMO_ACCOUNTS = [
+  { label: "Anirudh", email: "anirudh@example.com", password: "Portfolio@2026" },
+  { label: "Admin", email: "admin@portline.dev", password: "Admin@2026" },
+];
 
 // Same flow as the SkillHub Register() component: one form with two modes.
 // Sign in  -> POST /api/users/login   (user-service, port 8082)
@@ -44,10 +47,10 @@ export default function LoginPage() {
     setPhase("idle");
   }
 
-  function fillDemo() {
+  function fillDemo(account) {
     setMode("login");
-    setEmail(DEMO.email);
-    setPassword(DEMO.password);
+    setEmail(account.email);
+    setPassword(account.password);
     setMessage(null);
     setPhase("typing");
   }
@@ -202,12 +205,16 @@ export default function LoginPage() {
 
           {isLogin && (
             <div className="login__demo">
-              <p className="small muted">
-                Demo account: <code>{DEMO.email}</code>, password <code>{DEMO.password}</code>
-              </p>
-              <button type="button" className="btn btn--ghost btn--small" onClick={fillDemo}>
-                Fill in demo account
-              </button>
+              {DEMO_ACCOUNTS.map((account) => (
+                <div key={account.email} className="login__demo-row">
+                  <p className="small muted">
+                    {account.label}: <code>{account.email}</code>, password <code>{account.password}</code>
+                  </p>
+                  <button type="button" className="btn btn--ghost btn--small" onClick={() => fillDemo(account)}>
+                    Fill in {account.label}
+                  </button>
+                </div>
+              ))}
             </div>
           )}
 

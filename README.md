@@ -100,14 +100,24 @@ npm run dev
 
 Open http://localhost:5173. Every page is locked until you sign in, so the login screen comes up first. Use `anirudh@example.com` / `Portfolio@2026`, or create an account.
 
+### Accounts and roles
+
+| Account | Password | Role | What it sees |
+|---|---|---|---|
+| `anirudh@example.com` | `Portfolio@2026` | USER | G. Anirudh's portfolio on the home page. No System page, no Delete buttons. |
+| `admin@portline.dev` | `Admin@2026` | ADMIN | An overview of the website on the home page, the System page, and Delete on the Students page. |
+
+user-service creates the admin account on start-up and returns `role` with every user. New sign-ups are always `USER`. The role checks happen in the React app; the services themselves still only check the API key.
+
 ## Demo walkthrough
 
-1. Login screen. It opens first, because every other page needs a signed-in user. The left side shows the four servers live. Click "Fill in demo account" and sign in: a dot travels the yellow Accounts line to port 8082, then the stations light up and the portfolio opens. A wrong password flashes that station red.
-2. Portfolio page. The map at the top shows the four services as coloured lines with their ports. Each station shows whether that server is online and how fast it answered its health check. Click a station to open the page it serves.
+1. Login screen. It opens first, because every other page needs a signed-in user. The left side shows the four servers live. Click "Fill in Anirudh" (or "Fill in Admin") and sign in: a dot travels the yellow Accounts line to port 8082, then the stations light up and the portfolio opens. A wrong password flashes that station red.
+2. Portfolio page. Signed in as Anirudh, it shows his profile, skills, featured projects and education. Signed in as admin, it describes the website instead: what each page does and how the site is built. The map at the top shows the four services as coloured lines with their ports. Each station shows whether that server is online and how fast it answered its health check. Click a station to open the page it serves.
 3. Stop one service (for example, stop project-service in IntelliJ). Within 10 seconds its line turns grey and dashed. The profile still loads from 8081, and the featured projects section says the Project Service is offline. That's the point of microservices: one server going down doesn't take the others with it.
 4. Requests panel (button at the bottom right). It lists every call the page made: method, path, status code, time, and the `X-Served-By` header that names the server that answered, for example `student-service:8081`.
-5. System page. It shows all five servers with their databases and row counts. The "Send without a key" button gets a 401 from the interceptor. "Try an internal-only endpoint" gets a 403, because bulk-deleting projects needs the internal key.
+5. System page (admin only). It shows all five servers with their databases and row counts. The "Send without a key" button gets a 401 from the interceptor. "Try an internal-only endpoint" gets a 403, because bulk-deleting projects needs the internal key.
 6. Sign out and back in. Five wrong passwords in a row lock the account for five minutes. Attempts appear on the System page.
+7. Sign in as admin. The System link appears in the menu and each row on the Students page gets a Delete button. Signed in as Anirudh, both are hidden.
 7. Projects page (signed in). Try to feature a Planned project and the Project Service refuses (rule BR4). Add projects until there are five and the sixth is refused (rule BR3).
 8. H2 console for any H2 service, for example http://localhost:8081/h2-console with JDBC URL `jdbc:h2:mem:studentdb`, user `sa`, no password. Run `SELECT * FROM STUDENTS;`. For the users, open MySQL Workbench and run `SELECT * FROM portfolio_users.app_users;` to see the BCrypt hashes.
 

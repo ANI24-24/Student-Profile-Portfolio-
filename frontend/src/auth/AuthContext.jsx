@@ -53,7 +53,13 @@ export function AuthProvider({ children }) {
     setUser(null);
   }, []);
 
-  const value = useMemo(() => ({ user, student, signIn, signOut }), [user, student, signIn, signOut]);
+  // role comes from user-service. Sessions saved before roles existed have none, so they count as USER.
+  const isAdmin = user?.role === "ADMIN";
+
+  const value = useMemo(
+    () => ({ user, student, isAdmin, signIn, signOut }),
+    [user, student, isAdmin, signIn, signOut]
+  );
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
 

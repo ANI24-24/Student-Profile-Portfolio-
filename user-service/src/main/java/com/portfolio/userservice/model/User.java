@@ -21,6 +21,9 @@ import java.time.Instant;
 @Table(name = "app_users")
 public class User {
 
+    public static final String ROLE_USER = "USER";
+    public static final String ROLE_ADMIN = "ADMIN";
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -33,6 +36,13 @@ public class User {
 
     @Column(nullable = false)
     private String password;
+
+    /**
+     * USER or ADMIN. Rows created before roles existed have null here,
+     * which getRole() treats as USER.
+     */
+    @Column(length = 20)
+    private String role = ROLE_USER;
 
     private Instant createdAt;
 
@@ -65,6 +75,10 @@ public class User {
     public Long getId() { return id; }
     public String getName() { return name; }
     public String getEmail() { return email; }
+
+    public String getRole() { return role == null ? ROLE_USER : role; }
+    public void setRole(String role) { this.role = role; }
+    public boolean isAdmin() { return ROLE_ADMIN.equals(getRole()); }
 
     public String getPassword() { return password; }
     public void setPassword(String password) { this.password = password; }

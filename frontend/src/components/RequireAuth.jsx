@@ -8,3 +8,10 @@ export default function RequireAuth({ children }) {
   if (!user) return <Navigate to="/login" replace state={{ from: location.pathname }} />;
   return children;
 }
+
+// Pages only the admin account may open. Everyone else is sent back to the portfolio.
+export function RequireAdmin({ children }) {
+  const { isAdmin } = useAuth();
+  if (!isAdmin) return <Navigate to="/" replace />;
+  return children;
+}

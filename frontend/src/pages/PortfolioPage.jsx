@@ -3,6 +3,7 @@ import { useApi } from "../api/useApi";
 import LineMap from "../components/LineMap";
 import Notice from "../components/Notice";
 import ServedBy from "../components/ServedBy";
+import { useAuth } from "../auth/AuthContext";
 import { OWNER_STUDENT_ID } from "../config";
 
 const STOPS = ["Bio written", "3 or more skills", "A project added", "A project completed"];
@@ -35,7 +36,7 @@ function Completeness({ summary }) {
   );
 }
 
-export default function PortfolioPage() {
+function OwnerPortfolio() {
   const { data: summary, error, loading } = useApi("student", `/api/students/${OWNER_STUDENT_ID}/portfolio`);
 
   return (
@@ -189,4 +190,133 @@ export default function PortfolioPage() {
       </section>
     </>
   );
+}
+
+// What the admin sees on the home page: what the website is and how it's built,
+// rather than one student's profile.
+const PAGES = [
+  {
+    to: "/",
+    name: "Portfolio",
+    does: "Visitors see G. Anirudh's profile, skills, featured projects and education. The admin sees this overview.",
+    services: "student-service, project-service",
+  },
+  {
+    to: "/projects",
+    name: "Projects",
+    does: "Lists every project with its status and tech stack. Projects can be added, edited and featured.",
+    services: "project-service",
+  },
+  {
+    to: "/students",
+    name: "Students",
+    does: "Student profiles filtered by department. Each profile opens a portfolio built from two services.",
+    services: "student-service, project-service",
+  },
+  {
+    to: "/messages",
+    name: "Messages",
+    does: "The contact form. Messages are stored and can be marked as read.",
+    services: "message-service",
+  },
+  {
+    to: "/system",
+    name: "System",
+    does: "Live health of each server, its database row counts and recent login attempts. Admin only.",
+    services: "all four",
+  },
+];
+
+function SiteOverview() {
+  return (
+    <>
+      <section className="hero">
+        <div className="page">
+          <div>
+            <h1 className="hero__name">Portline</h1>
+            <p className="hero__meta">
+              A student portfolio website split into four Spring Boot microservices behind one React front end.
+              You're signed in as the admin, so this page describes the site itself instead of a student profile.
+            </p>
+          </div>
+
+          <div className="map">
+            <div className="map__intro">
+              <h2>Four servers behind this page</h2>
+              <p>
+                Each line is a separate Spring Boot service with its own port and database. Select a station to see
+                what it serves. A line turns grey and dashed when its server stops.
+              </p>
+            </div>
+            <LineMap />
+          </div>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="page">
+          <div className="section__head">
+            <h2>What each page does</h2>
+          </div>
+          <div className="table-wrap">
+            <table className="table">
+              <thead>
+                <tr>
+                  <th>Page</th>
+                  <th>What it does</th>
+                  <th>Served by</th>
+                </tr>
+              </thead>
+              <tbody>
+                {PAGES.map((page) => (
+                  <tr key={page.to}>
+                    <td>
+                      <Link to={page.to}>
+                        <strong>{page.name}</strong>
+                      </Link>
+                    </td>
+                    <td>{page.does}</td>
+                    <td className="small">{page.services}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="page two-col">
+          <div style={{ display: "grid", gap: 12, alignContent: "start" }}>
+            <h2>What only the admin can do</h2>
+            <ul className="admin-list">
+              <li>Open the System page to check each server's health and database.</li>
+              <li>
+                Delete students on the Students page. student-service then asks project-service to delete that
+                student's projects.
+              </li>
+            </ul>
+          </div>
+          <div style={{ display: "grid", gap: 12, alignContent: "start" }}>
+            <h2>How it's built</h2>
+            <dl className="facts">
+              <dt>Front end</dt>
+              <dd>React with Vite, port 5173</dd>
+              <dt>Services</dt>
+              <dd>Spring Boot on ports 8081 to 8084</dd>
+              <dt>Accounts</dt>
+              <dd>BCrypt password hashes in MySQL, lockout after 5 wrong tries</dd>
+              <dt>Service calls</dt>
+              <dd>Each request carries an X-API-KEY header; services use an internal key</dd>
+            </dl>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}
+
+export default function PortfolioPage() {
+  const { isAdmin } = useAuth();
+  return isAdmin ? <SiteOverview /> : <OwnerPortfolio />;
 }

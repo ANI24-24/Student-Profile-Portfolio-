@@ -9,7 +9,7 @@ const NAV = [
   { to: "/projects", label: "Projects", tab: "var(--line-project)" },
   { to: "/students", label: "Students", tab: "var(--line-student)" },
   { to: "/messages", label: "Messages", tab: "var(--line-message)" },
-  { to: "/system", label: "System", tab: "var(--ink)" },
+  { to: "/system", label: "System", tab: "var(--ink)", adminOnly: true },
 ];
 
 function readTheme() {
@@ -23,7 +23,7 @@ function readTheme() {
 }
 
 export default function Layout() {
-  const { user, signOut } = useAuth();
+  const { user, isAdmin, signOut } = useAuth();
   const navigate = useNavigate();
   const [theme, setTheme] = useState(readTheme);
 
@@ -45,7 +45,7 @@ export default function Layout() {
             Portline
           </Link>
           <nav className="nav" aria-label="Main">
-            {NAV.map((item) => (
+            {NAV.filter((item) => !item.adminOnly || isAdmin).map((item) => (
               <NavLink key={item.to} to={item.to} end={item.end} style={{ "--tab": item.tab }}>
                 {item.label}
               </NavLink>
@@ -63,6 +63,7 @@ export default function Layout() {
               <>
                 <span className="who">
                   Signed in as <strong>{user.name}</strong>
+                  {isAdmin && <span className="role-tag">Admin</span>}
                 </span>
                 <button
                   className="btn btn--small"

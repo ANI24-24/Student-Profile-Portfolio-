@@ -1,6 +1,6 @@
 import { Navigate, Route, Routes } from "react-router-dom";
 import Layout from "./components/Layout";
-import RequireAuth from "./components/RequireAuth";
+import RequireAuth, { RequireAdmin } from "./components/RequireAuth";
 import LoginPage from "./pages/LoginPage";
 import MessagesPage from "./pages/MessagesPage";
 import PortfolioPage from "./pages/PortfolioPage";
@@ -35,7 +35,14 @@ export default function App() {
         <Route path="projects" element={<ProjectsPage />} />
         <Route path="students" element={<StudentsPage />} />
         <Route path="messages" element={<MessagesPage />} />
-        <Route path="system" element={<SystemPage />} />
+        <Route
+          path="system"
+          element={
+            <RequireAdmin>
+              <SystemPage />
+            </RequireAdmin>
+          }
+        />
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>

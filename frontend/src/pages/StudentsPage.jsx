@@ -35,7 +35,7 @@ function PortfolioDetail({ id }) {
 }
 
 export default function StudentsPage() {
-  const { user } = useAuth();
+  const { user, isAdmin } = useAuth();
   const [department, setDepartment] = useState("");
   const all = useApi("student", "/api/students");
   const filtered = useApi("student", department ? `/api/students?department=${encodeURIComponent(department)}` : null);
@@ -122,7 +122,7 @@ export default function StudentsPage() {
         </p>
         {!user && (
           <p className="small">
-            <Link to="/login">Sign in</Link> to add or delete students.
+            <Link to="/login">Sign in</Link> to add students.
           </p>
         )}
       </div>
@@ -243,7 +243,7 @@ export default function StudentsPage() {
                       >
                         {isOpen ? "Hide portfolio" : "View portfolio"}
                       </button>{" "}
-                      {user && (
+                      {isAdmin && (
                         <button className="btn btn--danger btn--small" onClick={() => removeStudent(s)}>
                           Delete
                         </button>
